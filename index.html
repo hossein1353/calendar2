@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1630" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="تقویم شمسی" />
+  <meta name="description" content="تقویم زیبای هجری شمسی کاملاً آفلاین با مناسبت‌های شمسی، قمری و بین‌المللی و تبدیل تاریخ - تهیه و تنظیم: حسین اسدی" />
+  <title>تقویم هجری شمسی | حسین اسدی</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <!-- نوار بالای نرم‌افزار: نام سازنده و کلید خروج -->
+    <header class="top-credit-bar">
+      <div class="credit-text">تهیه و تنظیم: <strong>حسین اسدی</strong></div>
+      <button id="exitBtn" class="exit-btn" type="button" aria-label="خروج">
+        <span>✕</span>
+        <span>خروج</span>
+      </button>
+    </header>
+
+    <!-- بنر نصب اپلیکیشن روی موبایل -->
+    <div id="installBanner" class="install-banner">
+      <span>برای دسترسی آفلاین، تقویم را روی گوشی نصب کنید.</span>
+      <button id="installBtn" class="install-btn" type="button">نصب اپلیکیشن</button>
+    </div>
+
+    <!-- کارت هدر و ناوبری -->
+    <section class="header-card">
+      <div class="nav-row">
+        <button id="todayBtn" class="today-btn" type="button">امروز</button>
+
+        <div class="month-switcher">
+          <button id="prevMonthBtn" class="arrow-btn" type="button" aria-label="ماه قبل">▶</button>
+          <h1 id="monthTitle" class="month-title">دی ۱۴۰۵</h1>
+          <button id="nextMonthBtn" class="arrow-btn" type="button" aria-label="ماه بعد">◀</button>
+        </div>
+
+        <div class="sub-months-range">
+          <div id="rangeGreg" class="range-greg"></div>
+          <div id="rangeHijri" class="range-hijri"></div>
+        </div>
+      </div>
+
+      <!-- نمایش روز انتخاب‌شده (شمسی، میلادی، قمری) -->
+      <div class="selected-dates-box" aria-live="polite">
+        <div class="date-line shamsi">
+          <span class="date-label">شمسی:</span>
+          <span id="selShamsiNum" class="date-val"></span>
+          <span class="date-sep">|</span>
+          <span id="selShamsiText" class="date-val"></span>
+          <span id="todayBadge" class="today-badge" hidden>امروز</span>
+        </div>
+        <div class="date-line miladi">
+          <span class="date-label">میلادی:</span>
+          <span id="selGregNum" class="date-val" dir="ltr"></span>
+          <span class="date-sep">|</span>
+          <span id="selGregText" class="date-val"></span>
+        </div>
+        <div class="date-line qamari">
+          <span class="date-label">قمری:</span>
+          <span id="selHijriNum" class="date-val"></span>
+          <span class="date-sep">|</span>
+          <span id="selHijriText" class="date-val"></span>
+        </div>
+      </div>
+
+      <!-- کلیدهای نمای کلی سال‌های ۱۴۰۴، ۱۴۰۵، ۱۴۰۶ -->
+      <div class="year-buttons-row">
+        <span class="year-label">نمای کلی سال:</span>
+        <button class="year-btn" data-year="1404" type="button">۱۴۰۴</button>
+        <button class="year-btn" data-year="1405" type="button">۱۴۰۵</button>
+        <button class="year-btn" data-year="1406" type="button">۱۴۰۶</button>
+      </div>
+    </section>
+
+    <!-- شبکه روزهای ماه -->
+    <section class="calendar-card" aria-label="تقویم ماهانه">
+      <div class="weekdays-row">
+        <div class="weekday-cell">ش</div>
+        <div class="weekday-cell">ی</div>
+        <div class="weekday-cell">د</div>
+        <div class="weekday-cell">س</div>
+        <div class="weekday-cell">چ</div>
+        <div class="weekday-cell">پ</div>
+        <div class="weekday-cell friday">ج</div>
+      </div>
+      <div id="daysGrid" class="days-grid"></div>
+    </section>
+
+    <!-- لیست مناسبت‌های ماه -->
+    <section class="occasions-card">
+      <div class="occasions-header">
+        <div class="occasions-title-row">
+          <h2 id="occasionsTitle" class="occasions-title">مناسبت‌های ماه</h2>
+          <button id="intlFilterBtn" class="intl-filter-btn" type="button">
+            <span>🌍</span>
+            <span>مناسبت‌های بین‌المللی</span>
+          </button>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><i class="legend-dot red"></i> تعطیل رسمی</span>
+          <span class="legend-item"><i class="legend-dot gold"></i> مناسبت قمری</span>
+          <span class="legend-item"><i class="legend-dot cyan"></i> بین‌المللی</span>
+        </div>
+      </div>
+      <div id="occasionsList" class="occasions-list"></div>
+    </section>
+
+    <!-- بخش تبدیل تاریخ (شمسی، میلادی، قمری) -->
+    <section class="converter-card">
+      <div class="converter-title">
+        <span>🔄 تبدیل تاریخ (شمسی، میلادی، قمری)</span>
+      </div>
+
+      <div class="converter-tabs" role="tablist">
+        <button class="conv-tab active" data-mode="shamsi" type="button" role="tab">شمسی</button>
+        <button class="conv-tab" data-mode="miladi" type="button" role="tab">میلادی</button>
+        <button class="conv-tab" data-mode="qamari" type="button" role="tab">قمری</button>
+      </div>
+
+      <div class="conv-inputs">
+        <div class="conv-field">
+          <label for="convDay">روز</label>
+          <input id="convDay" type="number" min="1" max="31" value="2" inputmode="numeric" />
+        </div>
+        <div class="conv-field">
+          <label for="convMonth">ماه</label>
+          <select id="convMonth"></select>
+        </div>
+        <div class="conv-field">
+          <label for="convYear">سال</label>
+          <input id="convYear" type="number" min="1300" max="2100" value="1405" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="conv-actions">
+        <button id="convCalcBtn" class="conv-btn-primary" type="button">تبدیل تاریخ</button>
+        <button id="convJumpBtn" class="conv-btn-secondary" type="button">نمایش در تقویم</button>
+      </div>
+
+      <div id="convResults" class="conv-results">
+        <div class="conv-result-row">
+          <span class="conv-result-label">شمسی:</span>
+          <span id="convResShamsi" class="conv-result-val shamsi">-</span>
+        </div>
+        <div class="conv-result-row">
+          <span class="conv-result-label">میلادی:</span>
+          <span id="convResGreg" class="conv-result-val miladi" dir="ltr">-</span>
+        </div>
+        <div class="conv-result-row">
+          <span class="conv-result-label">قمری:</span>
+          <span id="convResHijri" class="conv-result-val qamari">-</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- صفحه نمای کلی سال (دقیقاً مطابق الگوی ۴ فصل در ۳ ستون) -->
+  <div id="yearOverlay" class="year-overlay" role="dialog" aria-modal="true" aria-label="نمای کلی سال">
+    <div class="year-overlay-header">
+      <div id="yearOverlayTitle" class="year-overlay-title">تقویم سال ۱۴۰۵</div>
+      <div class="year-overlay-controls">
+        <button class="yo-year-btn" data-year="1404" type="button">۱۴۰۴</button>
+        <button class="yo-year-btn" data-year="1405" type="button">۱۴۰۵</button>
+        <button class="yo-year-btn" data-year="1406" type="button">۱۴۰۶</button>
+        <button id="closeYearBtn" class="yo-close-btn" type="button">✕ بستن</button>
+      </div>
+    </div>
+
+    <div class="seasons-legend">
+      <span class="season-pill spring">بهار</span>
+      <span class="season-pill summer">تابستان</span>
+      <span class="season-pill autumn">پاییز</span>
+      <span class="season-pill winter">زمستان</span>
+    </div>
+
+    <div id="yearGrid12" class="year-grid-12"></div>
+  </div>
+
+  <!-- پنجره خروج از برنامه -->
+  <div id="exitOverlay" class="exit-overlay" role="dialog" aria-modal="true" aria-label="خروج از برنامه">
+    <div class="exit-dialog">
+      <h3>خروج از تقویم</h3>
+      <p>از برنامه خارج شدید. اگر مرورگر اجازه بستن خودکار تب را نداد، می‌توانید از دکمه بازگشت یا بستن تب گوشی استفاده کنید.</p>
+      <div class="exit-dialog-btns">
+        <button id="exitConfirmClose" class="exit-btn" type="button">بستن صفحه</button>
+        <button id="exitCancelBtn" class="today-btn" type="button">بازگشت به تقویم</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="converter.js"></script>
+  <script src="occasions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
