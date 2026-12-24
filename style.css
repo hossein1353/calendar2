@@ -186,15 +186,65 @@ button, input, select {
   letter-spacing: -0.2px;
 }
 
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #bae6fd;
+  border: 1px solid rgba(56, 189, 248, 0.42);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.fs-btn:active {
+  transform: scale(0.92);
+  background: rgba(56, 189, 248, 0.35);
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.month-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+
 .sub-months-range {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  width: 100%;
+  padding: 2px 4px 0;
+  text-align: center;
+}
+
+.sub-range-sep {
+  color: rgba(148, 163, 184, 0.5);
   font-size: 0.7rem;
-  line-height: 1.3;
-  text-align: left;
-  min-width: 96px;
 }
 
 .range-greg {
@@ -1039,4 +1089,31 @@ button, input, select {
     font-size: 1.18rem;
     min-width: 92px;
   }
+}
+
+
+.occ-sep {
+  color: rgba(148, 163, 184, 0.55);
+  margin: 0 5px;
+  font-weight: 400;
+}
+.occ-part.is-holiday {
+  color: var(--holiday);
+  font-weight: 700;
+}
+.occ-part.is-qamari:not(.is-holiday) {
+  color: #fbbf24;
+  font-weight: 600;
+}
+.occ-part.is-intl {
+  color: #67e8f9;
+  font-weight: 600;
+}
+.occ-part.is-shamsi:not(.is-holiday) {
+  color: #e2e8f0;
+  font-weight: 500;
+}
+.occasion-item.has-holiday-badge .occasion-day-badge {
+  background: rgba(239, 68, 68, 0.22);
+  color: var(--holiday);
 }

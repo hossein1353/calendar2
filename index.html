@@ -20,10 +20,13 @@
     <!-- نوار بالای نرم‌افزار: نام سازنده و کلید خروج -->
     <header class="top-credit-bar">
       <div class="credit-text">تهیه و تنظیم: <strong>حسین اسدی</strong></div>
-      <button id="exitBtn" class="exit-btn" type="button" aria-label="خروج">
-        <span>✕</span>
-        <span>خروج</span>
-      </button>
+      <div class="top-actions">
+        <button id="fullscreenBtn" class="fs-btn" type="button" aria-label="تمام‌صفحه" title="تمام‌صفحه">⛶</button>
+        <button id="exitBtn" class="exit-btn" type="button" aria-label="خروج">
+          <span>✕</span>
+          <span>خروج</span>
+        </button>
+      </div>
     </header>
 
     <!-- بنر نصب اپلیکیشن روی موبایل -->
@@ -42,11 +45,12 @@
           <h1 id="monthTitle" class="month-title">دی ۱۴۰۵</h1>
           <button id="nextMonthBtn" class="arrow-btn" type="button" aria-label="ماه بعد">◀</button>
         </div>
+      </div>
 
-        <div class="sub-months-range">
-          <div id="rangeGreg" class="range-greg"></div>
-          <div id="rangeHijri" class="range-hijri"></div>
-        </div>
+      <div class="sub-months-range">
+        <span id="rangeHijri" class="range-hijri"></span>
+        <span class="sub-range-sep">•</span>
+        <span id="rangeGreg" class="range-greg" dir="ltr"></span>
       </div>
 
       <!-- نمایش روز انتخاب‌شده (شمسی، میلادی، قمری) -->

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shamsi-calendar-asadi-v1';
+const CACHE_NAME = 'shamsi-calendar-asadi-v2';
 const ASSETS = [
   './',
   './index.html',

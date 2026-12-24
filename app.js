@@ -210,33 +210,54 @@
         : 'مناسبتی برای این ماه ثبت نشده است.';
       occasionsListEl.appendChild(emptyMsg);
     } else {
+      // Group all occasions of each day into a single row
+      const groupedByDay = new Map();
       for (const occ of monthOccasions) {
+        if (!groupedByDay.has(occ.day)) {
+          groupedByDay.set(occ.day, []);
+        }
+        groupedByDay.get(occ.day).push(occ);
+      }
+
+      for (const [day, dayOccs] of groupedByDay.entries()) {
         const item = document.createElement('div');
         item.className = 'occasion-item';
-        if (occ.holiday) item.classList.add('is-holiday');
-        if (occ.type === 'qamari') item.classList.add('is-qamari');
-        if (occ.type === 'intl') item.classList.add('is-intl');
+        const hasHoliday = dayOccs.some(o => o.holiday);
+        if (hasHoliday) item.classList.add('has-holiday-badge');
         if (
           selectedDate.jy === viewYear &&
           selectedDate.jm === viewMonth &&
-          selectedDate.jd === occ.day
+          selectedDate.jd === day
         ) {
           item.classList.add('active-day');
         }
 
         const badge = document.createElement('div');
         badge.className = 'occasion-day-badge';
-        badge.textContent = C.toFa(occ.day);
+        badge.textContent = C.toFa(day);
 
         const text = document.createElement('div');
         text.className = 'occasion-text';
-        text.textContent = occ.title + (occ.holiday ? ' (تعطیل رسمی)' : '');
+
+        dayOccs.forEach((occ, idx) => {
+          if (idx > 0) {
+            const sep = document.createElement('span');
+            sep.className = 'occ-sep';
+            sep.textContent = ' | ';
+            text.appendChild(sep);
+          }
+          const part = document.createElement('span');
+          part.className = `occ-part is-${occ.type}`;
+          if (occ.holiday) part.classList.add('is-holiday');
+          part.textContent = occ.title + (occ.holiday ? ' (تعطیل رسمی)' : '');
+          text.appendChild(part);
+        });
 
         item.appendChild(badge);
         item.appendChild(text);
 
         item.addEventListener('click', () => {
-          selectedDate = { jy: viewYear, jm: viewMonth, jd: occ.day };
+          selectedDate = { jy: viewYear, jm: viewMonth, jd: day };
           renderSelectedHeader();
           renderMonth();
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -377,6 +398,25 @@
   $('closeYearBtn').addEventListener('click', () => {
     yearOverlay.classList.remove('open');
   });
+
+
+  // --- Fullscreen Toggle Button ---
+  const fullscreenBtn = $('fullscreenBtn');
+  if (fullscreenBtn) {
+    fullscreenBtn.addEventListener('click', async () => {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+          } else if (document.documentElement.webkitRequestFullscreen) {
+            document.documentElement.webkitRequestFullscreen();
+          }
+        } else {
+          if (document.exitFullscreen) await document.exitFullscreen();
+        }
+      } catch (_) {}
+    });
+  }
 
   // --- Exit Button ---
   $('exitBtn').addEventListener('click', () => {
